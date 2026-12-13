@@ -4,7 +4,7 @@ let socket = null;
 
 export const initSocket = () => {
   if (!socket) {
-    socket = io('http://localhost:8080', {
+    socket = io(import.meta.env.VITE_SOCKET_URL || 'http://localhost:8080', {
       transports: ['websocket', 'polling'],
       reconnection: true,
       reconnectionDelay: 1000,
