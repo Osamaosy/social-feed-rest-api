@@ -1,0 +1,36 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+
+  api:
+    build: ./api-gateway
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/social-network-db
+      JWT_SECRET: ${JWT_SECRET:-local-development-secret}
+      PORT: 8080
+    depends_on:
+      - mongo
+    volumes:
+      - post-images:/app/images
+
+  web:
+    build:
+      context: ./web-app
+      args:
+        VITE_GRAPHQL_URL: ${VITE_GRAPHQL_URL:-http://localhost:8080/graphql}
+        VITE_SOCKET_URL: ${VITE_SOCKET_URL:-http://localhost:8080}
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
+
+volumes:
+  mongo-data:
+  post-images:
