@@ -13,7 +13,7 @@ module.exports = (req, res, next) => {
   let decodedToken;
   
   try {
-    decodedToken = jwt.verify(token, 'somesupersecretsecret');
+    decodedToken = jwt.verify(token, process.env.JWT_SECRET);
   } catch (err) {
     // 2. لو التوكن بايظ، برضه مش هنوقف، هنعتبره مش موثق
     req.isAuth = false;

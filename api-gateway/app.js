@@ -1,3 +1,4 @@
+require('dotenv').config();
 const path = require('path');
 const express = require('express');
 const bodyParser = require('body-parser');
@@ -9,6 +10,9 @@ const graphqlResolver = require('./graphql/resolvers');
 const auth = require('./middleware/auth');
 const { clearImage } = require('./util/file');
 const cors = require('cors');
+
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/social-network-db';
+const PORT = Number(process.env.PORT) || 8080;
 
 const app = express();
 
@@ -85,10 +89,10 @@ app.use((error, req, res, next) => {
 });
 
 mongoose
-  .connect('mongodb://127.0.0.1:27017/social-network-db')
+  .connect(MONGODB_URI)
   .then(result => {
-    const server = app.listen(8080);
-    console.log('Server is running on port 8080');
+    const server = app.listen(PORT);
+    console.log(`Server is running on port ${PORT}`);
     
     // تشغيل Socket.IO
     const io = require('./socket').init(server);

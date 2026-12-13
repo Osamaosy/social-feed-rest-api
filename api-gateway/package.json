@@ -1,15 +1,12 @@
 {
-  "name": "nodejs-complete-guide",
+  "name": "nexus-graphql-api",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "GraphQL and Socket.io social feed API on Node.js, Express and MongoDB, with a React client",
+  "main": "app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "nodemon app.js"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://git-codecommit.us-east-1.amazonaws.com/v1/repos/udemy-course-nodejs-complete"
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "seed": "node scripts/seed.js"
   },
   "author": "",
   "license": "ISC",
@@ -17,6 +14,7 @@
     "bcryptjs": "^2.4.3",
     "body-parser": "^1.18.3",
     "cors": "^2.8.5",
+    "dotenv": "^18.0.10",
     "express": "^4.16.3",
     "express-graphql": "^0.12.0",
     "express-validator": "^7.3.1",
